@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { z } from 'zod';
@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Loader2, Upload, Microscope } from 'lucide-react';
 import Image from 'next/image';
+import { useFormStatus } from 'react-dom';
 
 type FormValues = z.infer<typeof LesionAnalysisSchema>;
 
@@ -20,10 +21,28 @@ interface ImageUploadFormProps {
   state: LesionAnalysisFormState;
 }
 
+function SubmitButton() {
+    const { pending } = useFormStatus();
+    return (
+        <Button type="submit" variant="accent" size="lg" disabled={pending} className="w-full">
+            {pending ? (
+                <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Analyzing...
+                </>
+            ) : (
+                <>
+                    <Microscope className="mr-2 h-4 w-4" />
+                    Analyze Lesion
+                </>
+            )}
+        </Button>
+    );
+}
+
 export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
-
+  
   const form = useForm<FormValues>({
     resolver: zodResolver(LesionAnalysisSchema),
     defaultValues: {
@@ -34,7 +53,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
     },
     mode: 'onBlur',
   });
-
+  
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -46,20 +65,6 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
       form.setValue('image', file, { shouldValidate: true });
     }
   };
-  
-  const onSubmit = (data: FormValues) => {
-    const formData = new FormData();
-    formData.append('age', String(data.age));
-    formData.append('sex', data.sex as string);
-    formData.append('anatomicalSite', data.anatomicalSite as string);
-    if (data.image) {
-      formData.append('image', data.image);
-    }
-    
-    startTransition(() => {
-        formAction(formData);
-    });
-  }
 
   return (
     <Card>
@@ -76,7 +81,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form action={formAction} className="space-y-6">
             <FormField
               control={form.control}
               name="image"
@@ -95,7 +100,12 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                             <p className="text-xs text-muted-foreground">PNG or JPG (MAX. 5MB)</p>
                             </div>
                         )}
-                        <Input id="dropzone-file" type="file" className="hidden" accept="image/png, image/jpeg" onChange={handleImageChange} />
+                        <Input id="dropzone-file" type="file" className="hidden" accept="image/png, image/jpeg" 
+                            name={field.name}
+                            onBlur={field.onBlur}
+                            ref={field.ref}
+                            onChange={handleImageChange} 
+                         />
                       </label>
                     </div>
                   </FormControl>
@@ -128,7 +138,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select gender" />
-                        </Trigger>
+                        </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         {Object.entries(GENDERS).map(([key, value]) => (
@@ -164,20 +174,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                 </FormItem>
               )}
             />
-
-            <Button type="submit" variant="accent" size="lg" disabled={isPending} className="w-full">
-              {isPending ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Analyzing...
-                </>
-              ) : (
-                <>
-                  <Microscope className="mr-2 h-4 w-4" />
-                  Analyze Lesion
-                </>
-              )}
-            </Button>
+            <SubmitButton />
           </form>
         </Form>
       </CardContent>
