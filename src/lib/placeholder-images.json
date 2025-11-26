@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "skin-lesion-placeholder",
+      "description": "Placeholder image for skin lesion analysis",
+      "imageUrl": "https://images.unsplash.com/photo-1609542499975-4ca8bde933db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxza2luJTIwbGVzaW9ufGVufDB8fHx8MTc2NDE3MzI0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "skin lesion"
+    },
+    {
+      "id": "grad-cam-placeholder",
+      "description": "Placeholder image for a Grad-CAM heatmap",
+      "imageUrl": "https://images.unsplash.com/photo-1632662428474-9eb0a4f1000b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGVhdG1hcCUyMGFic3RyYWN0fGVufDB8fHx8MTc2NDE3MzI0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "heatmap abstract"
+    }
+  ]
 }
