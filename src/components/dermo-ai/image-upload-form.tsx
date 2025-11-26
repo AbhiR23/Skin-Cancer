@@ -66,7 +66,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
       age: '',
       sex: '',
       anatomicalSite: '',
-      image: null,
+      image: undefined,
     },
     mode: 'onBlur',
   });
@@ -118,7 +118,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                             <p className="text-xs text-muted-foreground">PNG or JPG (MAX. 5MB)</p>
                             </div>
                         )}
-                        <Input id="dropzone-file" type="file" className="hidden" accept="image/png, image/jpeg" onChange={handleImageChange} />
+                        <Input id="dropzone-file" type="file" className="hidden" accept="image/png, image/jpeg" onChange={handleImageChange} name={field.name} />
                       </label>
                     </div>
                   </FormControl>
@@ -147,7 +147,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Sex</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value} >
+                    <Select onValueChange={field.onChange} value={field.value} name={field.name}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select gender" />
@@ -171,11 +171,11 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Anatomical Site</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value} name={field.name}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select lesion location" />
-                      </SelectTrigger>
+                      </Trigger>
                     </FormControl>
                     <SelectContent>
                       {Object.entries(ANATOMICAL_SITES).map(([key, value]) => (
