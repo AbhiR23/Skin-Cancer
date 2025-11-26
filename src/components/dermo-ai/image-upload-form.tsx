@@ -63,9 +63,9 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
   const form = useForm<FormValues>({
     resolver: zodResolver(LesionAnalysisSchema),
     defaultValues: {
-      age: undefined,
-      sex: undefined,
-      anatomicalSite: undefined,
+      age: '',
+      sex: '',
+      anatomicalSite: '',
       image: null,
     },
     mode: 'onBlur',
@@ -135,7 +135,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                   <FormItem>
                     <FormLabel>Age</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g. 45" {...field} onChange={e => field.onChange(e.target.value === '' ? undefined : Number(e.target.value))} />
+                      <Input type="number" placeholder="e.g. 45" {...field} />
                     </FormControl>
                     <FormMessage>{form.formState.errors.age?.message || state.issues?.age?.[0]}</FormMessage>
                   </FormItem>
@@ -147,7 +147,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Sex</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} >
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select gender" />
@@ -171,7 +171,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Anatomical Site</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select lesion location" />
