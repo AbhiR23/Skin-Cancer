@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { analyzeLesion } from '@/app/actions';
 import { ImageUploadForm } from '@/components/dermo-ai/image-upload-form';
 import { ResultsDisplay } from '@/components/dermo-ai/results-display';
@@ -18,7 +18,7 @@ const initialState: LesionAnalysisFormState = {
 };
 
 export default function DermoAIClient() {
-  const [state, formAction] = useFormState(analyzeLesion, initialState);
+  const [state, formAction] = useActionState(analyzeLesion, initialState);
   const { toast } = useToast();
   const [showResults, setShowResults] = React.useState(false);
   const placeholderImage = PlaceHolderImages.find(p => p.id === 'skin-lesion-placeholder');
