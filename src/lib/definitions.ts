@@ -19,8 +19,8 @@ export const LesionAnalysisSchema = z.object({
   ], {
     required_error: 'Please select an anatomical site.',
   }).refine(val => val && val.length > 0, { message: 'Please select an anatomical site.'}),
-  image: z.any()
-    .refine((file) => file instanceof File && file.size > 0, 'An image is required.')
+  image: z.instanceof(File, { message: 'An image is required.' })
+    .refine((file) => file.size > 0, 'An image is required.')
     .refine((file) => file.size <= 5 * 1024 * 1024, `Max file size is 5MB.`)
     .refine(
       (file) => ['image/jpeg', 'image/png'].includes(file.type),
