@@ -8,7 +8,7 @@ export const LesionAnalysisSchema = z.object({
     .max(120, { message: 'Age must be between 1 and 120.' }),
   sex: z.enum(['male', 'female', 'other'], {
     required_error: 'Please select a gender.',
-  }).refine(val => val && val.length > 0, { message: 'Please select a gender.'}),
+  }),
   anatomicalSite: z.enum([
     'head_neck',
     'torso',
@@ -18,13 +18,18 @@ export const LesionAnalysisSchema = z.object({
     'other',
   ], {
     required_error: 'Please select an anatomical site.',
-  }).refine(val => val && val.length > 0, { message: 'Please select an anatomical site.'}),
-  image: z.instanceof(File, { message: 'An image is required.' })
-    .refine((file) => file.size > 0, 'An image is required.')
-    .refine((file) => file.size <= 5 * 1024 * 1024, `Max file size is 5MB.`)
+  }),
+  image: z
+    .instanceof(File, { message: "Please upload an image." })
+    .refine((file) => file.name !== '', "An image is required.")
     .refine(
-      (file) => ['image/jpeg', 'image/png'].includes(file.type),
-      'Only .jpg and .png formats are supported.'
+      (file) => file.size <= 5 * 1024 * 1024,
+      `Max file size is 5MB.`
+    )
+    .refine(
+      (file) =>
+        ["image/jpeg", "image/png"].includes(file.type),
+      "Only .jpg and .png formats are supported."
     ),
 });
 
@@ -35,7 +40,7 @@ export type LesionAnalysisFormState = {
 } | {
     message: string;
     data?: AnalysisResult | null;
-    issues?: undefined;
+    issues?: z.infer<typeof LesionAnalysisSchema> | any;
 }
 
 
