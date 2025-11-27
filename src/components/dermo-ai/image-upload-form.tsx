@@ -162,7 +162,7 @@ export function ImageUploadForm({ formAction, state }: ImageUploadFormProps) {
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select lesion location" />
-                      </Trigger>
+                      </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       {Object.entries(ANATOMICAL_SITES).map(([key, value]) => (
